@@ -283,7 +283,6 @@
         subject = 'IMPORT ' + make + ' ' + model;
         body = fields.map(([label, value]) => label + ' : ' + value).join('\n');
       } else if (form.dataset.formKind === 'repair') {
-        const photos = [...(form.querySelector('[name="Photo de la carte grise"]')?.files || [])];
         const fields = [
           ['Nom', data.get('Nom')],
           ['Prénom', data.get('Prénom')],
@@ -293,8 +292,7 @@
           ['Modèle', vehicleField(data, 'Modèle', 'Précision du modèle')],
           ['Année', data.get('Année')],
           ['Immatriculation', data.get('Immatriculation')],
-          ['Travaux souhaités', data.get('Travaux souhaités')],
-          ['Photo(s) de la carte grise', photos.length ? photos.map(file => file.name).join(', ') + ' — à joindre manuellement au brouillon' : 'Non jointe']
+          ['Travaux souhaités', data.get('Travaux souhaités')]
         ];
         subject = 'DEVIS / REPARATIONS ' + vehicleField(data, 'Marque', 'Précision de la marque') + ' ' + vehicleField(data, 'Modèle', 'Précision du modèle');
         body = fields.map(([label, value]) => label + ' : ' + value).join('\n');
@@ -313,10 +311,7 @@
       }
 
       feedback.className = 'form-feedback mt-3 mb-0';
-      const photoSelected = form.dataset.formKind === 'repair' && form.querySelector('[name="Photo de la carte grise"]')?.files.length;
-      feedback.textContent = photoSelected
-        ? 'Votre messagerie va s’ouvrir avec la demande préremplie. Ajoutez la photo sélectionnée en pièce jointe, puis appuyez sur « Envoyer ». '
-        : 'Votre messagerie va s’ouvrir avec la demande préremplie. Vérifiez le message puis appuyez sur « Envoyer ». ';
+      feedback.textContent = 'Votre messagerie va s’ouvrir avec la demande préremplie. Vérifiez le message puis appuyez sur « Envoyer ». ';
       feedback.classList.add('is-success');
       const mailto = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       const fallbackLink = document.createElement('a');
