@@ -15,7 +15,7 @@
       <p class="text-start">Chez RGT Works, vous pouvez faire de votre auto un build unique en son genre, avec pièce de qualité et savoir faire au rendez vous !</p>
       <h2>Nos services</h2>
       <ul class="steps text-start"><li>Recherche de pièces</li><li>Jantes &amp; pneumatiques</li><li>Suspension &amp; rabaissement</li><li>Carrosserie</li></ul>
-      <a class="btn btn-rgt" href="mailto:contact@exemple.fr">Nous contacter</a>
+      <button class="btn btn-rgt" type="button" data-open-form="customForm">Nous contacter</button>
     </div></section>
     <section class="col-lg-8 right-col">
       <div class="title-box mb-4"><h2>Nos diverses réalisations</h2></div>
@@ -30,6 +30,25 @@
       </div>
     </section>
   </div>
+  <section class="contact-form-wrap mt-4" id="customForm" hidden aria-labelledby="customFormTitle">
+    <div class="contact-form-card">
+      <h2 id="customFormTitle">Décrivez votre projet de personnalisation</h2>
+      <p class="form-intro">Indiquez les modifications souhaitées. Le bouton préparera un e-mail ; il vous restera à appuyer sur « Envoyer » dans votre messagerie. Tous les champs sont obligatoires.</p>
+      <form class="rgt-contact-form" data-form-kind="custom">
+        <div class="row g-3">
+          <div class="col-12 col-md-6"><label class="form-label" for="customLastName">Nom *</label><input class="form-control" id="customLastName" name="Nom" autocomplete="family-name" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="customFirstName">Prénom *</label><input class="form-control" id="customFirstName" name="Prénom" autocomplete="given-name" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="customMake">Marque *</label><input class="form-control" id="customMake" name="Marque" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="customModel">Modèle *</label><input class="form-control" id="customModel" name="Modèle" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="customYear">Année *</label><input class="form-control" id="customYear" name="Année" type="number" min="1900" max="2099" inputmode="numeric" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="customPlate">Immatriculation *</label><input class="form-control text-uppercase" id="customPlate" name="Immatriculation" autocomplete="off" required></div>
+          <div class="col-12"><label class="form-label" for="customChanges">Modifications souhaitées *</label><textarea class="form-control" id="customChanges" name="Modifications souhaitées" rows="5" placeholder="Décrivez les changements que vous souhaitez apporter à votre véhicule." required></textarea></div>
+          <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center gap-3"><button class="btn btn-rgt" type="submit">Préparer mon e-mail</button><button class="btn btn-link text-white" type="button" data-close-form>Fermer</button></div>
+        </div>
+        <p class="form-feedback mt-3 mb-0" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
 </div>
-<script src="carousel.js"></script>
+<script src="carousel.js"></script><script src="contact-forms.js"></script>
 </body></html>
