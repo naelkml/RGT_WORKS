@@ -1,11 +1,9 @@
 (() => {
-  const inbox = 'khamallahnael25@gmail.com';
   const fallbackMakes = [
     'Acura','Alfa Romeo','Alpine','Aston Martin','Audi','Bentley','BMW','Bugatti','Buick','BYD','Cadillac','Caterham','Chery','Chevrolet','Chrysler','Citroën','Cupra','Dacia','Daewoo','Daihatsu','Dodge','DS Automobiles','Ferrari','Fiat','Fisker','Ford','Genesis','GMC','Great Wall','Honda','Hummer','Hyundai','Infiniti','Isuzu','Jaguar','Jeep','Kia','Koenigsegg','Lamborghini','Lancia','Land Rover','Lexus','Lincoln','Lotus','Lucid','Mahindra','Maserati','Mazda','McLaren','Mercedes-Benz','MG','Mini','Mitsubishi','Nissan','Opel','Pagani','Peugeot','Polestar','Pontiac','Porsche','RAM','Renault','Rimac','Rivian','Rolls-Royce','Rover','Saab','SEAT','Škoda','Smart','Subaru','Suzuki','Tesla','Toyota','Vauxhall','Volkswagen','Volvo','Wiesmann','XPeng'
   ];
 
   const clean = value => value.trim().replace(/\s+/g, ' ');
-  const encode = value => encodeURIComponent(value);
 
   document.querySelectorAll('[data-open-form]').forEach(button => {
     button.addEventListener('click', () => {
@@ -36,7 +34,7 @@
     [...new Set(makes)].sort((a, b) => a.localeCompare(b, 'fr')).forEach(make => {
       importMake.add(new Option(make, make));
     });
-    importMake.add(new Option('Autre marque (à préciser dans la description)', '__other__'));
+    importMake.add(new Option('Autre marque (à préciser)', '__other__'));
     makeStatus.textContent = message;
   }
 
@@ -97,10 +95,10 @@
     });
   }
 
-  document.querySelectorAll('input[name="Position du volant"]').forEach(input => {
+  document.querySelectorAll('input[name="Position du volant - choix"]').forEach(input => {
     input.addEventListener('change', () => {
       if (!input.checked) return;
-      const allChoices = [...document.querySelectorAll('input[name="Position du volant"]')];
+      const allChoices = [...document.querySelectorAll('input[name="Position du volant - choix"]')];
       if (input.value === 'Les deux') allChoices.filter(choice => choice !== input).forEach(choice => { choice.checked = false; });
       else allChoices.find(choice => choice.value === 'Les deux').checked = false;
       document.querySelector('[data-steering-status]')?.classList.remove('text-warning');
@@ -108,65 +106,50 @@
     });
   });
 
+  const sentKind = new URLSearchParams(window.location.search).get('sent');
+  if (sentKind) {
+    const sentForm = document.querySelector('.rgt-contact-form[data-form-kind="' + sentKind + '"]');
+    const sentSection = sentForm?.closest('.contact-form-wrap');
+    if (sentForm && sentSection) {
+      sentSection.hidden = false;
+      const feedback = sentForm.querySelector('.form-feedback');
+      feedback.textContent = 'Votre demande a bien été envoyée. Merci, nous reviendrons vers vous.';
+      feedback.classList.add('is-success');
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+      setTimeout(() => sentSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    }
+  }
+
   document.querySelectorAll('.rgt-contact-form').forEach(form => {
     form.addEventListener('submit', async event => {
-      event.preventDefault();
-      const feedback = form.querySelector('.form-feedback');
-      const submit = form.querySelector('[type="submit"]');
-      feedback.className = 'form-feedback mt-3 mb-0';
-      feedback.textContent = '';
-
       if (form.dataset.formKind === 'import') {
-        const checked = [...form.querySelectorAll('input[name="Position du volant"]:checked')];
+        const checked = [...form.querySelectorAll('input[name="Position du volant - choix"]:checked')];
         if (!checked.length) {
+          event.preventDefault();
           const steeringStatus = form.querySelector('[data-steering-status]');
           steeringStatus.textContent = 'Choisissez RHD, LHD ou « Les deux ». ';
           steeringStatus.classList.add('text-warning');
-          checked[0]?.focus();
           return;
         }
         form.querySelector('[data-steering-status]').textContent = '';
       }
 
-      const data = Object.fromEntries(new FormData(form).entries());
       if (form.dataset.formKind === 'import') {
-        const make = data['Marque'] === '__other__' ? clean(data['Précision de la marque'] || '') : clean(data['Marque'] || '');
-        const model = clean(data['Modèle'] || '');
-        data['Marque'] = make;
-        delete data['Précision de la marque'];
-        data['_subject'] = 'IMPORT ' + make + ' ' + model;
-        // FormData encodes multiple checked boxes as repeated values; combine them for the email.
-        data['Position du volant'] = [...form.querySelectorAll('input[name="Position du volant"]:checked')].map(input => input.value === 'Les deux' ? 'Les deux (RHD et LHD)' : input.value).join(', ');
+        const makeSelect = form.querySelector('[name="Marque"]');
+        const otherMake = form.querySelector('[name="Précision de la marque"]');
+        const make = makeSelect.value === '__other__' ? clean(otherMake.value) : clean(makeSelect.value);
+        const model = clean(form.querySelector('[name="Modèle"]').value);
+        if (makeSelect.value === '__other__') makeSelect.add(new Option(make, make, true, true));
+        makeSelect.value = make;
+        otherMake.disabled = true;
+        form.querySelector('[data-steering-value]').value = [...form.querySelectorAll('input[name="Position du volant - choix"]:checked')]
+          .map(input => input.value === 'Les deux' ? 'Les deux (RHD et LHD)' : input.value).join(', ');
+        form.querySelectorAll('input[name="Position du volant - choix"]').forEach(input => { input.disabled = true; });
+        form.querySelector('[name="_subject"]').value = 'IMPORT ' + make + ' ' + model;
       } else {
-        data['_subject'] = 'DEVIS / REPARATIONS ' + clean(data['Marque'] || '') + ' ' + clean(data['Modèle'] || '');
+        form.querySelector('[name="_subject"]').value = 'DEVIS / REPARATIONS ' + clean(form.querySelector('[name="Marque"]').value) + ' ' + clean(form.querySelector('[name="Modèle"]').value);
       }
-
-      submit.disabled = true;
-      submit.textContent = 'Envoi en cours…';
-      try {
-        const response = await fetch('https://formsubmit.co/ajax/' + encode(inbox), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        const result = await response.json();
-        if (!response.ok || result.success === 'false' || result.success === false) {
-          throw new Error(result.message || 'Le service de courriel a refusé la demande.');
-        }
-        feedback.textContent = 'Votre demande a bien été envoyée. Merci, nous reviendrons vers vous.';
-        feedback.classList.add('is-success');
-        form.reset();
-        if (form.dataset.formKind === 'import') {
-          modelOptions.replaceChildren();
-          importModel.placeholder = 'Choisissez une marque d’abord';
-        }
-      } catch (error) {
-        feedback.textContent = 'L’envoi n’a pas abouti. Vérifiez votre connexion puis réessayez, ou contactez-nous par téléphone. (' + error.message + ')';
-        feedback.classList.add('is-error');
-      } finally {
-        submit.disabled = false;
-        submit.textContent = 'Envoyer ma demande';
-      }
+      form.querySelector('[name="_next"]').value = window.location.origin + window.location.pathname + '?sent=' + form.dataset.formKind;
     });
   });
 })();

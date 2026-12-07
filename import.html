@@ -35,9 +35,10 @@
     <div class="contact-form-card">
       <h2 id="importFormTitle">Décrivez le véhicule recherché</h2>
       <p class="form-intro">Indiquez vos critères d’import. Les champs marqués * sont obligatoires.</p>
-      <form class="rgt-contact-form" data-form-kind="import">
+      <form class="rgt-contact-form" data-form-kind="import" action="https://formsubmit.co/khamallahnael25@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="IMPORT">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="">
         <div class="form-trap" aria-hidden="true"><label>Ne pas remplir<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <div class="row g-3">
           <div class="col-12 col-md-6"><label class="form-label" for="importName">Nom et prénom *</label><input class="form-control" id="importName" name="Nom et prénom" autocomplete="name" required></div>
@@ -47,10 +48,11 @@
           <div class="col-12 col-md-6"><label class="form-label" for="importPeriod">Période souhaitée *</label><input class="form-control" id="importPeriod" name="Période souhaitée" placeholder="Ex. : entre 2015 et 2020" required></div>
           <div class="col-12 col-md-6"><label class="form-label" for="importMileage">Kilométrage souhaité *</label><input class="form-control" id="importMileage" name="Kilométrage souhaité" placeholder="Ex. : entre 190 000 et 200 000 km" required></div>
           <fieldset class="col-12"><legend class="form-label mb-2">Position du volant *</legend><div class="d-flex flex-wrap gap-3">
-            <label class="choice-pill"><input type="checkbox" name="Position du volant" value="RHD"> RHD</label>
-            <label class="choice-pill"><input type="checkbox" name="Position du volant" value="LHD"> LHD</label>
-            <label class="choice-pill"><input type="checkbox" name="Position du volant" value="Les deux"> Les deux</label>
+            <label class="choice-pill"><input type="checkbox" name="Position du volant - choix" value="RHD"> RHD</label>
+            <label class="choice-pill"><input type="checkbox" name="Position du volant - choix" value="LHD"> LHD</label>
+            <label class="choice-pill"><input type="checkbox" name="Position du volant - choix" value="Les deux"> Les deux</label>
           </div><small class="form-help" data-steering-status aria-live="polite"></small></fieldset>
+          <input type="hidden" name="Position du volant" value="" data-steering-value>
           <div class="col-12"><label class="form-label" for="importDetails">Votre véhicule idéal (facultatif)</label><textarea class="form-control" id="importDetails" name="Description complémentaire" rows="4" placeholder="Version, motorisation, options, budget, pays…"></textarea></div>
           <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center gap-3"><button class="btn btn-rgt" type="submit">Envoyer ma demande</button><button class="btn btn-link text-white" type="button" data-close-form>Fermer</button></div>
         </div>
