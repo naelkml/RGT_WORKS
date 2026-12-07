@@ -27,9 +27,10 @@
   const importMake = document.getElementById('importMake');
   const importOtherMake = document.getElementById('importOtherMake');
   const importModel = document.getElementById('importModel');
-  const modelOptions = document.getElementById('importModelOptions');
+  const importOtherModel = document.getElementById('importOtherModel');
   const makeStatus = document.querySelector('[data-make-status]');
   const modelStatus = document.querySelector('[data-model-status]');
+  let modelRequestId = 0;
 
   function setMakeOptions(makes, message) {
     importMake.replaceChildren(new Option('Sélectionnez une marque', ''));
@@ -56,33 +57,54 @@
       });
 
     importMake.addEventListener('change', async () => {
-      modelOptions.replaceChildren();
-      importModel.value = '';
+      const requestId = ++modelRequestId;
+      importModel.replaceChildren(new Option('Chargement des modèles…', ''));
+      importModel.disabled = true;
+      importModel.hidden = false;
+      importOtherModel.value = '';
+      importOtherModel.hidden = true;
+      importOtherModel.required = false;
       importOtherMake.hidden = importMake.value !== '__other__';
       importOtherMake.required = importMake.value === '__other__';
       if (!importMake.value) {
-        importModel.placeholder = 'Choisissez une marque d’abord';
-        modelStatus.textContent = 'Vous pouvez saisir un modèle absent de la liste.';
+        importModel.replaceChildren(new Option('Choisissez d’abord une marque', ''));
+        modelStatus.textContent = 'Choisissez une marque pour afficher les modèles.';
         return;
       }
       if (importMake.value === '__other__') {
-        importModel.placeholder = 'Saisissez le modèle';
+        importModel.hidden = true;
+        importOtherModel.hidden = false;
+        importOtherModel.required = true;
         modelStatus.textContent = 'Saisissez le modèle recherché.';
         return;
       }
-      importModel.placeholder = 'Chargement des modèles…';
       modelStatus.textContent = 'Recherche des modèles de ' + importMake.value + '…';
       try {
         const response = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/' + encode(importMake.value) + '?format=json');
         if (!response.ok) throw new Error('Catalogue indisponible');
         const data = await response.json();
+        if (requestId !== modelRequestId) return;
         const models = [...new Set((data.Results || []).map(item => item.Model_Name).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
-        models.forEach(model => modelOptions.add(new Option(model, model)));
-        modelStatus.textContent = models.length ? 'Liste des modèles chargée. Vous pouvez aussi saisir un autre modèle.' : 'Aucun modèle listé : saisissez le modèle recherché.';
+        importModel.replaceChildren(new Option('Sélectionnez un modèle', ''));
+        models.forEach(model => importModel.add(new Option(model, model)));
+        importModel.add(new Option('Autre modèle (saisie libre)', '__other__'));
+        importModel.disabled = false;
+        modelStatus.textContent = models.length ? 'Sélectionnez un modèle dans la liste ou choisissez « Autre modèle ».' : 'Aucun modèle dans le catalogue. Saisissez-le manuellement.';
       } catch {
-        modelStatus.textContent = 'Liste des modèles indisponible : saisissez le modèle recherché.';
+        if (requestId !== modelRequestId) return;
+        importModel.replaceChildren(new Option('Catalogue indisponible — saisie libre', '__other__'));
+        importModel.disabled = false;
+        importModel.value = '__other__';
+        importModel.dispatchEvent(new Event('change'));
+        modelStatus.textContent = 'Le catalogue ne répond pas. Saisissez le modèle dans le champ ci-dessous.';
       }
-      importModel.placeholder = 'Choisissez ou saisissez un modèle';
+    });
+    importModel.addEventListener('change', () => {
+      const manualEntry = importModel.value === '__other__';
+      importOtherModel.hidden = !manualEntry;
+      importOtherModel.required = manualEntry;
+      if (!manualEntry) importOtherModel.value = '';
+      if (manualEntry) importOtherModel.focus();
     });
     formResetForImport();
   }
@@ -92,8 +114,12 @@
     form?.addEventListener('reset', () => {
       importOtherMake.hidden = true;
       importOtherMake.required = false;
-      importModel.placeholder = 'Choisissez une marque d’abord';
-      modelOptions.replaceChildren();
+      importOtherModel.hidden = true;
+      importOtherModel.required = false;
+      importModel.disabled = true;
+      importModel.hidden = false;
+      importModel.replaceChildren(new Option('Choisissez d’abord une marque', ''));
+      modelStatus.textContent = 'Choisissez une marque pour afficher les modèles.';
     });
   }
 
@@ -131,7 +157,9 @@
         const makeSelect = form.querySelector('[name="Marque"]');
         const otherMake = form.querySelector('[name="Précision de la marque"]');
         const make = makeSelect.value === '__other__' ? clean(otherMake.value) : clean(makeSelect.value);
-        const model = clean(form.querySelector('[name="Modèle"]').value);
+        const model = importMake.value === '__other__' || importModel.value === '__other__'
+          ? clean(importOtherModel.value)
+          : clean(importModel.value);
         const steering = checked.length === 2 || checked[0].value === 'Les deux'
           ? 'Les deux (RHD et LHD)'
           : checked.map(input => input.value).join(', ');
