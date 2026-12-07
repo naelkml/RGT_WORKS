@@ -31,11 +31,8 @@
   <section class="contact-form-wrap mt-4" id="repairForm" hidden aria-labelledby="repairFormTitle">
     <div class="contact-form-card">
       <h2 id="repairFormTitle">Demander un devis ou une réparation</h2>
-      <p class="form-intro">Décrivez votre véhicule et les travaux souhaités. Les champs marqués * sont obligatoires.</p>
-      <form class="rgt-contact-form" data-form-kind="repair" action="https://formsubmit.co/khamallahnael25@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="DEVIS / REPARATIONS">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="">
+      <p class="form-intro">Décrivez votre véhicule et les travaux souhaités. Le bouton préparera un e-mail ; il vous restera à appuyer sur « Envoyer » dans votre messagerie. Les champs marqués * sont obligatoires.</p>
+      <form class="rgt-contact-form" data-form-kind="repair">
         <div class="form-trap" aria-hidden="true"><label>Ne pas remplir<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <div class="row g-3">
           <div class="col-12 col-md-6"><label class="form-label" for="repairLastName">Nom *</label><input class="form-control" id="repairLastName" name="Nom" autocomplete="family-name" required></div>
@@ -47,7 +44,7 @@
           <div class="col-12 col-md-6"><label class="form-label" for="repairYear">Année *</label><input class="form-control" id="repairYear" name="Année" type="number" min="1900" max="2099" inputmode="numeric" required></div>
           <div class="col-12 col-md-6"><label class="form-label" for="repairPlate">Immatriculation *</label><input class="form-control text-uppercase" id="repairPlate" name="Immatriculation" autocomplete="off" required></div>
           <div class="col-12"><label class="form-label" for="repairNeeds">Travaux souhaités *</label><textarea class="form-control" id="repairNeeds" name="Travaux souhaités" rows="5" placeholder="Ex. : distribution, révision, freins… Décrivez les symptômes ou les opérations à réaliser." required></textarea></div>
-          <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center gap-3"><button class="btn btn-rgt" type="submit">Envoyer ma demande</button><button class="btn btn-link text-white" type="button" data-close-form>Fermer</button></div>
+          <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center gap-3"><button class="btn btn-rgt" type="submit">Préparer mon e-mail</button><button class="btn btn-link text-white" type="button" data-close-form>Fermer</button></div>
         </div>
         <p class="form-feedback mt-3 mb-0" role="status" aria-live="polite"></p>
       </form>

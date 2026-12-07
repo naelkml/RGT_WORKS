@@ -1,9 +1,11 @@
 (() => {
+  const recipient = 'chris.ragot63@outlook.fr';
   const fallbackMakes = [
     'Acura','Alfa Romeo','Alpine','Aston Martin','Audi','Bentley','BMW','Bugatti','Buick','BYD','Cadillac','Caterham','Chery','Chevrolet','Chrysler','Citroën','Cupra','Dacia','Daewoo','Daihatsu','Dodge','DS Automobiles','Ferrari','Fiat','Fisker','Ford','Genesis','GMC','Great Wall','Honda','Hummer','Hyundai','Infiniti','Isuzu','Jaguar','Jeep','Kia','Koenigsegg','Lamborghini','Lancia','Land Rover','Lexus','Lincoln','Lotus','Lucid','Mahindra','Maserati','Mazda','McLaren','Mercedes-Benz','MG','Mini','Mitsubishi','Nissan','Opel','Pagani','Peugeot','Polestar','Pontiac','Porsche','RAM','Renault','Rimac','Rivian','Rolls-Royce','Rover','Saab','SEAT','Škoda','Smart','Subaru','Suzuki','Tesla','Toyota','Vauxhall','Volkswagen','Volvo','Wiesmann','XPeng'
   ];
 
   const clean = value => value.trim().replace(/\s+/g, ' ');
+  const encode = value => encodeURIComponent(value);
 
   document.querySelectorAll('[data-open-form]').forEach(button => {
     button.addEventListener('click', () => {
@@ -106,26 +108,17 @@
     });
   });
 
-  const sentKind = new URLSearchParams(window.location.search).get('sent');
-  if (sentKind) {
-    const sentForm = document.querySelector('.rgt-contact-form[data-form-kind="' + sentKind + '"]');
-    const sentSection = sentForm?.closest('.contact-form-wrap');
-    if (sentForm && sentSection) {
-      sentSection.hidden = false;
-      const feedback = sentForm.querySelector('.form-feedback');
-      feedback.textContent = 'Votre demande a bien été envoyée. Merci, nous reviendrons vers vous.';
-      feedback.classList.add('is-success');
-      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-      setTimeout(() => sentSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
-    }
-  }
-
   document.querySelectorAll('.rgt-contact-form').forEach(form => {
-    form.addEventListener('submit', async event => {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const feedback = form.querySelector('.form-feedback');
+      const data = new FormData(form);
+      let subject;
+      let body;
+
       if (form.dataset.formKind === 'import') {
         const checked = [...form.querySelectorAll('input[name="Position du volant - choix"]:checked')];
         if (!checked.length) {
-          event.preventDefault();
           const steeringStatus = form.querySelector('[data-steering-status]');
           steeringStatus.textContent = 'Choisissez RHD, LHD ou « Les deux ». ';
           steeringStatus.classList.add('text-warning');
@@ -139,17 +132,47 @@
         const otherMake = form.querySelector('[name="Précision de la marque"]');
         const make = makeSelect.value === '__other__' ? clean(otherMake.value) : clean(makeSelect.value);
         const model = clean(form.querySelector('[name="Modèle"]').value);
-        if (makeSelect.value === '__other__') makeSelect.add(new Option(make, make, true, true));
-        makeSelect.value = make;
-        otherMake.disabled = true;
-        form.querySelector('[data-steering-value]').value = [...form.querySelectorAll('input[name="Position du volant - choix"]:checked')]
-          .map(input => input.value === 'Les deux' ? 'Les deux (RHD et LHD)' : input.value).join(', ');
-        form.querySelectorAll('input[name="Position du volant - choix"]').forEach(input => { input.disabled = true; });
-        form.querySelector('[name="_subject"]').value = 'IMPORT ' + make + ' ' + model;
+        const steering = checked.length === 2 || checked[0].value === 'Les deux'
+          ? 'Les deux (RHD et LHD)'
+          : checked.map(input => input.value).join(', ');
+        const fields = [
+          ['Nom et prénom', data.get('Nom et prénom')],
+          ['E-mail', data.get('email')],
+          ['Marque', make],
+          ['Modèle', model],
+          ['Période souhaitée', data.get('Période souhaitée')],
+          ['Kilométrage souhaité', data.get('Kilométrage souhaité')],
+          ['Position du volant', steering],
+          ['Description complémentaire', clean(data.get('Description complémentaire') || '') || 'Non renseignée']
+        ];
+        subject = 'IMPORT ' + make + ' ' + model;
+        body = fields.map(([label, value]) => label + ' : ' + value).join('\n');
       } else {
-        form.querySelector('[name="_subject"]').value = 'DEVIS / REPARATIONS ' + clean(form.querySelector('[name="Marque"]').value) + ' ' + clean(form.querySelector('[name="Modèle"]').value);
+        const fields = [
+          ['Nom', data.get('Nom')],
+          ['Prénom', data.get('Prénom')],
+          ['E-mail', data.get('email')],
+          ['Téléphone', clean(data.get('Téléphone') || '') || 'Non renseigné'],
+          ['Marque', data.get('Marque')],
+          ['Modèle', data.get('Modèle')],
+          ['Année', data.get('Année')],
+          ['Immatriculation', data.get('Immatriculation')],
+          ['Travaux souhaités', data.get('Travaux souhaités')]
+        ];
+        subject = 'DEVIS / REPARATIONS ' + clean(data.get('Marque')) + ' ' + clean(data.get('Modèle'));
+        body = fields.map(([label, value]) => label + ' : ' + value).join('\n');
       }
-      form.querySelector('[name="_next"]').value = window.location.origin + window.location.pathname + '?sent=' + form.dataset.formKind;
+
+      feedback.className = 'form-feedback mt-3 mb-0';
+      feedback.textContent = 'Votre messagerie va s’ouvrir avec la demande préremplie. Vérifiez le message puis appuyez sur « Envoyer ». ';
+      feedback.classList.add('is-success');
+      const mailto = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      const fallbackLink = document.createElement('a');
+      fallbackLink.href = mailto;
+      fallbackLink.className = 'text-white d-inline-block mt-2';
+      fallbackLink.textContent = 'Si votre messagerie ne s’ouvre pas, cliquez ici.';
+      feedback.append(document.createElement('br'), fallbackLink);
+      window.location.href = mailto;
     });
   });
 })();
