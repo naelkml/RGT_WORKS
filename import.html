@@ -15,7 +15,7 @@
       <p class="text-start">Vous êtes au bon endroit, chez RGT Works, tous les marchés européens s’ouvrent à vous, pour que vous puissiez accomplir vos rêves automobiles, à prix réduit !</p>
       <h2>Le processus</h2>
       <ul class="steps text-start"><li>Recherche du véhicule &amp; vérification</li><li>Achat &amp; rapatriement</li><li>Démarches administratives</li><li>Homologation &amp; livraison</li></ul>
-      <a class="btn btn-rgt" href="mailto:contact@exemple.fr">Nous contacter</a>
+      <button class="btn btn-rgt" type="button" data-open-form="importForm">Nous contacter</button>
     </div></section>
     <section class="col-lg-8 right-col">
       <div class="title-box mb-4"><h2>Nos derniers véhicules importés</h2></div>
@@ -31,6 +31,33 @@
       </div>
     </section>
   </div>
+  <section class="contact-form-wrap mt-4" id="importForm" hidden aria-labelledby="importFormTitle">
+    <div class="contact-form-card">
+      <h2 id="importFormTitle">Décrivez le véhicule recherché</h2>
+      <p class="form-intro">Indiquez vos critères d’import. Les champs marqués * sont obligatoires.</p>
+      <form class="rgt-contact-form" data-form-kind="import">
+        <input type="hidden" name="_subject" value="IMPORT">
+        <input type="hidden" name="_template" value="table">
+        <div class="form-trap" aria-hidden="true"><label>Ne pas remplir<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6"><label class="form-label" for="importName">Nom et prénom *</label><input class="form-control" id="importName" name="Nom et prénom" autocomplete="name" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="importEmail">Votre e-mail *</label><input class="form-control" id="importEmail" name="email" type="email" autocomplete="email" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="importMake">Marque *</label><select class="form-select" id="importMake" name="Marque" required><option value="" selected disabled>Chargement des marques…</option></select><input class="form-control mt-2" id="importOtherMake" name="Précision de la marque" placeholder="Précisez la marque" hidden><small class="form-help" data-make-status aria-live="polite">La liste des marques se charge depuis un catalogue automobile public.</small></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="importModel">Modèle *</label><input class="form-control" id="importModel" name="Modèle" list="importModelOptions" placeholder="Choisissez une marque d’abord" required><datalist id="importModelOptions"></datalist><small class="form-help" data-model-status aria-live="polite">Vous pouvez saisir un modèle absent de la liste.</small></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="importPeriod">Période souhaitée *</label><input class="form-control" id="importPeriod" name="Période souhaitée" placeholder="Ex. : entre 2015 et 2020" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="importMileage">Kilométrage souhaité *</label><input class="form-control" id="importMileage" name="Kilométrage souhaité" placeholder="Ex. : entre 190 000 et 200 000 km" required></div>
+          <fieldset class="col-12"><legend class="form-label mb-2">Position du volant *</legend><div class="d-flex flex-wrap gap-3">
+            <label class="choice-pill"><input type="checkbox" name="Position du volant" value="RHD"> RHD</label>
+            <label class="choice-pill"><input type="checkbox" name="Position du volant" value="LHD"> LHD</label>
+            <label class="choice-pill"><input type="checkbox" name="Position du volant" value="Les deux"> Les deux</label>
+          </div><small class="form-help" data-steering-status aria-live="polite"></small></fieldset>
+          <div class="col-12"><label class="form-label" for="importDetails">Votre véhicule idéal (facultatif)</label><textarea class="form-control" id="importDetails" name="Description complémentaire" rows="4" placeholder="Version, motorisation, options, budget, pays…"></textarea></div>
+          <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center gap-3"><button class="btn btn-rgt" type="submit">Envoyer ma demande</button><button class="btn btn-link text-white" type="button" data-close-form>Fermer</button></div>
+        </div>
+        <p class="form-feedback mt-3 mb-0" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
 </div>
-<script src="carousel.js"></script>
+<script src="carousel.js"></script><script src="contact-forms.js"></script>
 </body></html>

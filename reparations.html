@@ -14,7 +14,7 @@
       <p class="text-start">Chez RGT Works, votre véhicule aura notre plus grand soin, de la simple vidange au remplacement moteur en passant par de la mécanique lourde, embrayage, freinage, trains roulant, ici, votre véhicule pourra retrouver une propreté mécanique proche du neuf !</p>
       <h2>Tarifs</h2>
       <ul class="tarifs text-start"><li><b>Entretien :</b> A partir de 149€ TTC</li><li><b>Freinage :</b> A partir de 89€ TTC</li><li><b>Diagnostic :</b> A partir de 49€ TTC</li><li><b>Révision :</b> A partir de 49€ TTC</li></ul>
-      <a class="btn btn-rgt" href="mailto:contact@exemple.fr">Nous contacter</a>
+      <button class="btn btn-rgt" type="button" data-open-form="repairForm">Nous contacter</button>
     </div></section>
     <section class="col-lg-8 right-col">
       <div class="title-box mb-4"><h2>Le savoir-faire RGT Works</h2></div>
@@ -28,6 +28,30 @@
       </div>
     </section>
   </div>
+  <section class="contact-form-wrap mt-4" id="repairForm" hidden aria-labelledby="repairFormTitle">
+    <div class="contact-form-card">
+      <h2 id="repairFormTitle">Demander un devis ou une réparation</h2>
+      <p class="form-intro">Décrivez votre véhicule et les travaux souhaités. Les champs marqués * sont obligatoires.</p>
+      <form class="rgt-contact-form" data-form-kind="repair">
+        <input type="hidden" name="_subject" value="DEVIS / REPARATIONS">
+        <input type="hidden" name="_template" value="table">
+        <div class="form-trap" aria-hidden="true"><label>Ne pas remplir<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6"><label class="form-label" for="repairLastName">Nom *</label><input class="form-control" id="repairLastName" name="Nom" autocomplete="family-name" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="repairFirstName">Prénom *</label><input class="form-control" id="repairFirstName" name="Prénom" autocomplete="given-name" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="repairEmail">Votre e-mail *</label><input class="form-control" id="repairEmail" name="email" type="email" autocomplete="email" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="repairPhone">Téléphone (facultatif)</label><input class="form-control" id="repairPhone" name="Téléphone" type="tel" autocomplete="tel"></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="repairMake">Marque du véhicule *</label><input class="form-control" id="repairMake" name="Marque" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="repairModel">Modèle *</label><input class="form-control" id="repairModel" name="Modèle" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="repairYear">Année *</label><input class="form-control" id="repairYear" name="Année" type="number" min="1900" max="2099" inputmode="numeric" required></div>
+          <div class="col-12 col-md-6"><label class="form-label" for="repairPlate">Immatriculation *</label><input class="form-control text-uppercase" id="repairPlate" name="Immatriculation" autocomplete="off" required></div>
+          <div class="col-12"><label class="form-label" for="repairNeeds">Travaux souhaités *</label><textarea class="form-control" id="repairNeeds" name="Travaux souhaités" rows="5" placeholder="Ex. : distribution, révision, freins… Décrivez les symptômes ou les opérations à réaliser." required></textarea></div>
+          <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center gap-3"><button class="btn btn-rgt" type="submit">Envoyer ma demande</button><button class="btn btn-link text-white" type="button" data-close-form>Fermer</button></div>
+        </div>
+        <p class="form-feedback mt-3 mb-0" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
 </div>
-<script src="carousel.js"></script>
+<script src="carousel.js"></script><script src="contact-forms.js"></script>
 </body></html>
