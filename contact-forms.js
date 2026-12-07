@@ -115,9 +115,9 @@
       const data = new FormData(form);
       let subject;
       let body;
+      const checked = [...form.querySelectorAll('input[name="Position du volant - choix"]:checked')];
 
       if (form.dataset.formKind === 'import') {
-        const checked = [...form.querySelectorAll('input[name="Position du volant - choix"]:checked')];
         if (!checked.length) {
           const steeringStatus = form.querySelector('[data-steering-status]');
           steeringStatus.textContent = 'Choisissez RHD, LHD ou « Les deux ». ';
@@ -142,6 +142,7 @@
           ['Modèle', model],
           ['Période souhaitée', data.get('Période souhaitée')],
           ['Kilométrage souhaité', data.get('Kilométrage souhaité')],
+          ['Budget souhaité', clean(data.get('Budget souhaité') || '') || 'Non renseigné'],
           ['Position du volant', steering],
           ['Description complémentaire', clean(data.get('Description complémentaire') || '') || 'Non renseignée']
         ];
