@@ -1,5 +1,5 @@
 (function(){
-  const LOGO='images/logo.jpg';          // chemin de ton logo
+  const LOGO='images/logo-detoure.png';  // logo détouré (PNG transparent)
   const DURATION=4200;                   // durée avant l'ouverture du "rideau" (ms)
   const force=/[?&]intro/.test(location.search);
   try{
@@ -52,6 +52,10 @@
   }
   function start(){
     if(started)return;started=true;
+    const lg=el.querySelector('.rgt-logo'),sh=el.querySelector('.rgt-shine');
+    if(main.naturalWidth)lg.style.aspectRatio=main.naturalWidth+'/'+main.naturalHeight;
+    sh.style.webkitMaskImage=sh.style.maskImage='url("'+LOGO+'")';
+    sh.style.webkitMaskSize=sh.style.maskSize='100% 100%';
     el.classList.add('go');t0=last=performance.now();
     raf=requestAnimationFrame(frame);
     setTimeout(open,DURATION);
