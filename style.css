@@ -74,3 +74,6 @@ body.home::before{
 .form-feedback.is-error{color:#ffd0c9}.form-feedback.is-success{color:#bdf5d0}
 .form-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 @media(max-width:575.98px){.contact-form-card{border-radius:1.35rem}.contact-form-card .btn-rgt{width:100%}.back{position:relative;display:inline-block;top:auto;left:auto;margin:.8rem 0 0 .8rem}.page{padding-top:1.25rem}}
+/* Ajustements de lisibilité et de commandes sur petit écran */
+body.home>main .nav-btn{top:31%}
+.nav-btn:focus-visible,.btn-rgt:focus-visible,.back:focus-visible,.rgt-skip:focus-visible{outline:3px solid #8cc4ff;outline-offset:3px}

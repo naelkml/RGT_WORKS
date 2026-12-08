@@ -10,14 +10,13 @@
 
   const el=document.createElement('div');
   el.className='rgt-intro';
-  el.setAttribute('aria-hidden','true');
   el.innerHTML=`<canvas></canvas>
   <div class="rgt-stage">
     <div class="rgt-logo"><img class="rgt-glow" src="${LOGO}" alt=""><img class="rgt-main" src="${LOGO}" alt=""><div class="rgt-shine"></div></div>
     <p class="rgt-tag">Réparations · Import · Custom</p>
   </div>
   <div class="rgt-flash"></div>
-  <button class="rgt-skip" type="button">Passer l'intro</button>`;
+  <button class="rgt-skip" type="button" aria-label="Passer l’introduction">Passer l'intro</button>`;
   document.documentElement.appendChild(el);
   document.documentElement.style.overflow='hidden';
 

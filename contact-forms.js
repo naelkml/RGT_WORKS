@@ -13,7 +13,7 @@
       if (!formSection) return;
       formSection.hidden = false;
       formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      formSection.querySelector('input:not([type="hidden"]),select,textarea')?.focus({ preventScroll: true });
+      formSection.querySelector('input:not([type="hidden"]):not([name="_honey"]),select:not([disabled]),textarea')?.focus({ preventScroll: true });
     });
   });
 
