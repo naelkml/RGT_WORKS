@@ -16,14 +16,21 @@
   /* 2. Apparition à l'entrée dans l'écran + compteurs */
   const count=el=>{const to=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now();
     const f=n=>{const p=clamp((n-t0)/1800,0,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);};
+  const reveal=el=>{if(el.classList.contains('in'))return;el.classList.add('in');if(el.dataset.count&&!rm)count(el);};
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
-    e.target.classList.add('in');if(e.target.dataset.count&&!rm)count(e.target);io.unobserve(e.target);}),{threshold:.2});
+    reveal(e.target._rv||e.target);io.unobserve(e.target);}),{threshold:.15});
   const tb=document.querySelector('.topbar');
   if(tb){const t=()=>tb.classList.toggle('scrolled',scrollY>40);addEventListener('scroll',t,{passive:true});t();}
   let booted=false;
+  const PEND='[data-split]:not(.in),[data-reveal]:not(.in),.clip:not(.in),[data-count]:not(.in),.tl-item:not(.in)';
+  /* filet de sécurité : tout élément déjà visible à l'écran mais encore caché est révélé (au cas où l'observateur ne se déclenche pas) */
+  const sweep=()=>{if(!booted)return;$$(PEND).forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.92&&r.bottom>0)reveal(el);});};
   const boot=()=>{if(booted)return;booted=true;
     $$('[data-split],[data-reveal],.clip,[data-count],.tl-item').forEach(el=>{
-      if(rm){el.classList.add('in');if(el.dataset.count)el.textContent=el.dataset.count+(el.dataset.suffix||'');}else io.observe(el);});};
+      if(rm){el.classList.add('in');if(el.dataset.count)el.textContent=el.dataset.count+(el.dataset.suffix||'');return;}
+      const t=el.classList.contains('clip')&&el.parentElement?el.parentElement:el;   /* un élément rogné (clip-path) n'est pas toujours détecté : on observe son parent */
+      if(t!==el)t._rv=el;io.observe(t);});
+    [500,2500,6000,12000].forEach(ms=>setTimeout(sweep,ms));};
   /* si l'intro est en cours, on attend l'ouverture du « rideau » pour lancer les animations de la page */
   const ov=document.querySelector('.rgt-intro');
   if(ov&&!rm&&!ov.classList.contains('open')){
@@ -36,7 +43,7 @@
   const bar=document.querySelector('.ap-progress'),par=$$('[data-speed]'),scr=$$('[data-scrub]').map(el=>({el,w:[...el.querySelectorAll('.sw')]})),
         mq=$$('[data-marquee]'),rot=$$('[data-rot]'),draw=$$('[data-draw]');
   let tick=false;
-  function frame(){tick=false;const y=scrollY,vh=innerHeight,h=document.documentElement.scrollHeight-vh;
+  function frame(){tick=false;sweep();const y=scrollY,vh=innerHeight,h=document.documentElement.scrollHeight-vh;
     if(bar)bar.style.transform=`scaleX(${h>0?y/h:0})`;
     par.forEach(e=>{const r=e.parentElement.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;
       e.style.transform=`translate3d(0,${-(r.top+r.height/2-vh/2)*parseFloat(e.dataset.speed)}px,0)`;});
