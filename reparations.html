@@ -4,7 +4,14 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;700&family=Syne:wght@800&display=swap" rel="stylesheet">
-<link href="style.css?v=ux1" rel="stylesheet"></head>
+<link href="style.css?v=ux1" rel="stylesheet">
+<style>
+.pickup-in{animation:pickupIn .35s ease both}
+@keyframes pickupIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pickup-in{animation:none}}
+.pickup-check .form-check-input{width:1.3em;height:1.3em;margin-top:.15em;cursor:pointer}
+.pickup-check .form-check-label{cursor:pointer;padding-left:.3rem}
+</style></head>
 <body class="home">
 <a class="back" href="index.html"><i class="bi bi-chevron-left"></i> Retour</a>
 <div class="container page pb-5">
@@ -44,6 +51,8 @@
           <div class="col-12 col-md-6"><label class="form-label" for="repairYear">Année *</label><input class="form-control" id="repairYear" name="Année" type="number" min="1900" max="2099" inputmode="numeric" required></div>
           <div class="col-12 col-md-6"><label class="form-label" for="repairPlate">Immatriculation *</label><input class="form-control text-uppercase" id="repairPlate" name="Immatriculation" autocomplete="off" required></div>
           <div class="col-12"><label class="form-label" for="repairNeeds">Travaux souhaités *</label><textarea class="form-control" id="repairNeeds" name="Travaux souhaités" rows="5" placeholder="Ex. : distribution, révision, freins… Décrivez les symptômes ou les opérations à réaliser." required></textarea></div>
+          <div class="col-12"><div class="form-check pickup-check"><input class="form-check-input" type="checkbox" id="repairPickup" name="Prise en charge du véhicule" value="Oui (lieu de travail ou domicile)"><label class="form-check-label" for="repairPickup">Je veux que mon véhicule soit pris en charge sur mon lieu de travail ou mon domicile</label></div></div>
+          <div class="col-12" id="repairPickupWrap" hidden><label class="form-label" for="repairPickupAddress">Adresse de prise en charge *</label><textarea class="form-control" id="repairPickupAddress" name="Adresse de prise en charge" rows="2" placeholder="N°, rue, code postal, ville (et précisions utiles : étage, code, horaires…)" disabled></textarea></div>
           <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center gap-3"><button class="btn btn-rgt" type="submit">Préparer mon e-mail</button><button class="btn btn-link text-white" type="button" data-close-form>Fermer</button></div>
         </div>
         <p class="form-feedback mt-3 mb-0" role="status" aria-live="polite"></p>
@@ -52,4 +61,20 @@
   </section>
 </div>
 <script src="carousel.js"></script><script src="contact-forms.js?v=ux1"></script>
+<script>
+/* Case « prise en charge » : le champ d'adresse n'apparaît (et n'est obligatoire) que si la case est cochée */
+(function(){
+  const cb=document.getElementById('repairPickup'),wrap=document.getElementById('repairPickupWrap'),a=document.getElementById('repairPickupAddress');
+  if(!cb||!wrap||!a)return;
+  const upd=()=>{
+    wrap.hidden=!cb.checked;a.disabled=!cb.checked;a.required=cb.checked;
+    if(!cb.checked)a.value='';
+    else{wrap.classList.remove('pickup-in');void wrap.offsetWidth;wrap.classList.add('pickup-in');}
+  };
+  cb.addEventListener('change',upd);
+  const f=cb.form;if(f)f.addEventListener('reset',()=>setTimeout(upd,0));
+  upd();
+})();
+</script>
+<script src="popup-domicile.js?v=ux4"></script>
 </body></html>
