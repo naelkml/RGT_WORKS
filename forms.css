@@ -1,0 +1,17 @@
+.modal-rgt .form-label{font-weight:700;font-size:.9rem;margin-bottom:.35rem}
+.modal-rgt .form-control,.modal-rgt .form-select{background-color:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:1rem;padding:.75rem 1rem;font-size:1rem}
+.modal-rgt .form-select{--bs-form-select-bg-img:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e")}
+.modal-rgt .form-control::placeholder{color:rgba(255,255,255,.4)}
+.modal-rgt .form-control:focus,.modal-rgt .form-select:focus{background-color:rgba(255,255,255,.13);color:#fff;border-color:#fff;box-shadow:0 0 0 .2rem rgba(255,255,255,.15)}
+.modal-rgt .form-control:disabled,.modal-rgt .form-select:disabled{background-color:rgba(255,255,255,.04);color:rgba(255,255,255,.4)}
+.modal-rgt option{background:#0a1220;color:#fff}
+.modal-rgt .form-check-input{width:1.4em;height:1.4em;background-color:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
+.modal-rgt .form-check-input:checked{background-color:#fff;border-color:#fff}
+.modal-rgt .form-check-label{padding-left:.3rem}
+.modal-rgt .was-validated .form-control:invalid,.was-validated .modal-rgt .form-control:invalid{border-color:#ff6b6b}
+.modal-rgt h3{font-family:'Syne',sans-serif;font-weight:800}
+@media(max-width:575.98px){.modal-rgt{border-radius:0}}
+
+.pickup-in:not(.d-none){animation:pickupIn .35s ease both}
+@keyframes pickupIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pickup-in:not(.d-none){animation:none}}
