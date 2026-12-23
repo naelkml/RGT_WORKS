@@ -3,7 +3,7 @@
 (function(){
   const MESSAGE="Pour vous, RGT-WORKS, selon la distance, vous propose de récupérer votre véhicule à votre domicile et de le ramener à ce même point une fois les réparations faites.";
   const TITLE="Service à domicile";
-  const ONCE=true,KEY='rgtDomicile',DELAY=500;
+  const ONCE=false,KEY='rgtDomicile',DELAY=500;
   if(ONCE){try{if(sessionStorage.getItem(KEY))return;}catch(e){}}
 
   const st=document.createElement('style');
